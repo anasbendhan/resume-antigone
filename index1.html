@@ -1,0 +1,792 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Antigone — Sophocle · Résumés Vidéo AI</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700;900&family=Crimson+Pro:ital,wght@0,300;0,400;1,300;1,400&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --gold:#C9A84C;--gold-dark:#8B6914;--gold-light:#f0d080;
+  --stone:#1a1410;--stone2:#231e17;--stone3:#2e2720;--stone4:#3a3020;
+  --cream:#f5ead6;--cream2:#e8d5b0;--red:#8B1A1A;
+  --text-muted:#9c8a6e;--radius:12px;
+}
+body{background:var(--stone);color:var(--cream);font-family:'Crimson Pro',Georgia,serif;min-height:100vh;overflow-x:hidden;}
+
+/* HERO */
+.hero{position:relative;text-align:center;padding:60px 24px 40px;background:radial-gradient(ellipse at 50% 0%,#3d2a0a 0%,var(--stone) 70%);border-bottom:1px solid #3d2a0a;overflow:hidden;}
+.hero::before{content:'';position:absolute;inset:0;background:repeating-linear-gradient(0deg,transparent,transparent 40px,rgba(201,168,76,.03) 40px,rgba(201,168,76,.03) 41px),repeating-linear-gradient(90deg,transparent,transparent 80px,rgba(201,168,76,.03) 80px,rgba(201,168,76,.03) 81px);pointer-events:none;}
+.greek-ornament{font-size:26px;color:var(--gold);letter-spacing:16px;opacity:.6;margin-bottom:16px;animation:fadeUp .8s ease both;}
+.hero h1{font-family:'Cinzel',serif;font-size:clamp(48px,8vw,88px);font-weight:900;color:var(--gold);letter-spacing:.08em;line-height:1;text-shadow:0 0 60px rgba(201,168,76,.3);animation:fadeUp 1s ease both;}
+.hero-subtitle{font-size:18px;font-style:italic;color:var(--cream2);opacity:.8;margin:12px 0 8px;animation:fadeUp 1.2s ease both;}
+.hero-author{font-family:'Cinzel',serif;font-size:13px;letter-spacing:.3em;color:var(--gold);opacity:.7;animation:fadeUp 1.4s ease both;}
+.divider{display:flex;align-items:center;gap:12px;justify-content:center;margin:24px auto;max-width:400px;}
+.divider::before,.divider::after{content:'';flex:1;height:1px;background:linear-gradient(90deg,transparent,var(--gold-dark),transparent);}
+.divider-symbol{color:var(--gold);font-size:18px;}
+.container{max-width:1100px;margin:0 auto;padding:0 20px;}
+
+/* SYNOPSIS */
+.synopsis-section{padding:32px 24px;text-align:center;background:var(--stone2);border-bottom:1px solid #3d2a0a;}
+.synopsis-text{font-size:17px;line-height:1.8;color:var(--cream2);max-width:700px;margin:0 auto;font-style:italic;opacity:.9;}
+
+/* GRID */
+.chapters-section{padding:40px 24px 60px;}
+.section-title{font-family:'Cinzel',serif;font-size:13px;letter-spacing:.4em;color:var(--gold);opacity:.7;text-align:center;margin-bottom:32px;}
+.chapters-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:20px;max-width:1100px;margin:0 auto;}
+
+/* CARD */
+.chapter-card{background:var(--stone2);border:1px solid #3a2e1e;border-radius:var(--radius);overflow:hidden;transition:transform .2s ease,border-color .2s ease,box-shadow .2s ease;cursor:pointer;}
+.chapter-card:hover{transform:translateY(-4px);border-color:var(--gold-dark);box-shadow:0 12px 40px rgba(0,0,0,.6),0 0 20px rgba(201,168,76,.08);}
+
+/* THUMBNAIL */
+.thumb-wrap{width:100%;aspect-ratio:16/9;position:relative;overflow:hidden;background:#0a0804;}
+.thumb-wrap canvas{width:100%;height:100%;display:block;}
+.thumb-overlay{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;}
+.play-btn{width:52px;height:52px;border-radius:50%;background:rgba(201,168,76,.9);border:none;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:transform .2s,background .2s;flex-shrink:0;}
+.play-btn:hover{transform:scale(1.1);background:var(--gold);}
+.play-btn svg{width:20px;height:20px;fill:#1a1410;margin-left:3px;}
+.thumb-label{font-family:'Cinzel',serif;font-size:10px;letter-spacing:.2em;color:rgba(201,168,76,.7);}
+
+/* CARD BODY */
+.card-body{padding:16px 18px 18px;}
+.chapter-num{font-family:'Cinzel',serif;font-size:10px;letter-spacing:.3em;color:var(--gold);opacity:.6;margin-bottom:4px;}
+.chapter-title{font-family:'Cinzel',serif;font-size:14px;font-weight:700;color:var(--cream);margin-bottom:8px;line-height:1.3;}
+.chapter-teaser{font-size:13px;line-height:1.6;color:var(--text-muted);display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;}
+.card-footer{display:flex;align-items:center;justify-content:space-between;margin-top:12px;padding-top:12px;border-top:1px solid #3a2e1e;}
+.card-footer span{font-size:12px;color:var(--text-muted);}
+.watch-btn{font-family:'Cinzel',serif;font-size:11px;letter-spacing:.15em;color:var(--gold);background:none;border:1px solid rgba(201,168,76,.3);border-radius:20px;padding:5px 14px;cursor:pointer;transition:all .2s;}
+.watch-btn:hover{background:rgba(201,168,76,.1);border-color:var(--gold);}
+
+/* MODAL */
+.modal-overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.92);z-index:1000;align-items:center;justify-content:center;padding:16px;}
+.modal-overlay.open{display:flex;}
+.modal{background:var(--stone2);border:1px solid var(--gold-dark);border-radius:16px;width:100%;max-width:800px;max-height:95vh;overflow-y:auto;position:relative;animation:modalIn .3s ease;}
+@keyframes modalIn{from{opacity:0;transform:scale(.95) translateY(20px);}to{opacity:1;transform:scale(1) translateY(0);}}
+
+/* VIDEO PLAYER */
+.player-wrap{position:relative;width:100%;aspect-ratio:16/9;background:#050302;border-radius:16px 16px 0 0;overflow:hidden;}
+.player-wrap canvas{width:100%;height:100%;display:block;}
+
+/* PLAYER CONTROLS */
+.player-ui{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:space-between;padding:16px;}
+.player-top{display:flex;justify-content:flex-end;gap:8px;}
+.player-center{display:flex;align-items:center;justify-content:center;flex:1;}
+.player-bottom{display:flex;flex-direction:column;gap:8px;}
+
+/* progress bar */
+.progress-wrap{width:100%;height:4px;background:rgba(255,255,255,.15);border-radius:2px;cursor:pointer;position:relative;}
+.progress-fill{height:100%;background:var(--gold);border-radius:2px;width:0%;transition:width .1s linear;}
+
+.controls-row{display:flex;align-items:center;gap:12px;}
+.ctrl-btn{background:none;border:none;cursor:pointer;color:var(--cream);display:flex;align-items:center;justify-content:center;padding:4px;transition:color .2s;flex-shrink:0;}
+.ctrl-btn:hover{color:var(--gold);}
+.ctrl-btn svg{width:22px;height:22px;fill:currentColor;}
+.time-display{font-family:'Cinzel',serif;font-size:11px;color:rgba(255,255,255,.6);letter-spacing:.05em;margin-left:4px;}
+.vol-slider{-webkit-appearance:none;appearance:none;width:70px;height:3px;border-radius:2px;background:rgba(255,255,255,.2);outline:none;cursor:pointer;}
+.vol-slider::-webkit-slider-thumb{-webkit-appearance:none;width:12px;height:12px;border-radius:50%;background:var(--gold);cursor:pointer;}
+.ctrl-spacer{flex:1;}
+
+/* BIG PLAY */
+.big-play{width:72px;height:72px;border-radius:50%;background:rgba(201,168,76,.9);border:3px solid rgba(201,168,76,.4);cursor:pointer;display:flex;align-items:center;justify-content:center;transition:all .2s;flex-shrink:0;}
+.big-play:hover{transform:scale(1.08);background:var(--gold);}
+.big-play svg{width:28px;height:28px;fill:#1a1410;margin-left:4px;}
+.big-play.hidden{display:none;}
+
+/* GENERATING OVERLAY */
+.gen-overlay{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;background:rgba(10,8,4,.7);z-index:5;}
+.gen-overlay.hidden{display:none;}
+.fire{font-size:40px;animation:flicker .6s ease-in-out infinite alternate;}
+.gen-msg{font-family:'Cinzel',serif;font-size:12px;letter-spacing:.15em;color:var(--gold);opacity:.85;}
+.gen-bar{width:200px;height:2px;background:rgba(201,168,76,.2);border-radius:1px;overflow:hidden;}
+.gen-bar-fill{height:100%;background:var(--gold);border-radius:1px;animation:fillBar 2s ease-in-out infinite;}
+@keyframes fillBar{0%{width:0%;}50%{width:80%;}100%{width:0%;}}
+
+/* AI BADGE */
+.ai-badge{position:absolute;top:12px;left:12px;background:rgba(201,168,76,.15);border:1px solid rgba(201,168,76,.4);border-radius:20px;padding:4px 12px;font-family:'Cinzel',serif;font-size:10px;letter-spacing:.15em;color:var(--gold);z-index:4;}
+.ai-badge.hidden{display:none;}
+
+/* NARRATION TEXT (scrolling) */
+.narration-wrap{position:absolute;bottom:64px;left:0;right:0;padding:0 20px;pointer-events:none;z-index:3;}
+.narration-box{background:rgba(10,8,4,.75);border-left:2px solid var(--gold);padding:8px 14px;font-size:14px;line-height:1.6;color:var(--cream2);font-style:italic;max-height:80px;overflow:hidden;border-radius:0 6px 6px 0;display:none;}
+.narration-box.visible{display:block;}
+
+/* MODAL CONTENT */
+.modal-content{padding:24px 28px 28px;}
+.modal-chapter-num{font-family:'Cinzel',serif;font-size:11px;letter-spacing:.35em;color:var(--gold);opacity:.6;margin-bottom:6px;}
+.modal-title{font-family:'Cinzel',serif;font-size:22px;font-weight:700;color:var(--cream);margin-bottom:12px;}
+.modal-summary-text{font-size:16px;line-height:1.8;color:var(--cream2);margin-bottom:20px;white-space:pre-line;}
+.modal-themes{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:20px;}
+.theme-tag{background:rgba(201,168,76,.08);border:1px solid rgba(201,168,76,.25);border-radius:20px;padding:4px 12px;font-size:13px;color:var(--gold);}
+.modal-nav{display:flex;gap:12px;border-top:1px solid #3a2e1e;padding-top:18px;}
+.nav-btn{flex:1;font-family:'Cinzel',serif;font-size:11px;letter-spacing:.15em;color:var(--cream2);background:var(--stone3);border:1px solid #3a2e1e;border-radius:8px;padding:10px;cursor:pointer;transition:all .2s;text-align:center;}
+.nav-btn:hover:not(:disabled){border-color:var(--gold-dark);color:var(--gold);}
+.nav-btn:disabled{opacity:.3;cursor:default;}
+.modal-close{position:absolute;top:14px;right:14px;width:34px;height:34px;border-radius:50%;background:rgba(0,0,0,.5);border:1px solid rgba(255,255,255,.1);color:var(--cream);font-size:16px;cursor:pointer;display:flex;align-items:center;justify-content:center;z-index:20;transition:background .2s;}
+.modal-close:hover{background:rgba(139,26,26,.7);}
+
+/* narration voice btn */
+.voice-btn{display:flex;align-items:center;gap:6px;font-family:'Cinzel',serif;font-size:11px;letter-spacing:.1em;color:var(--gold);background:rgba(201,168,76,.08);border:1px solid rgba(201,168,76,.25);border-radius:20px;padding:6px 14px;cursor:pointer;transition:all .2s;margin-bottom:16px;}
+.voice-btn:hover{background:rgba(201,168,76,.15);}
+.voice-btn svg{width:16px;height:16px;fill:var(--gold);}
+
+@keyframes fadeUp{from{opacity:0;transform:translateY(12px);}to{opacity:1;transform:translateY(0);}}
+@keyframes flicker{from{opacity:1;transform:scale(1);}to{opacity:.7;transform:scale(.95);}}
+::-webkit-scrollbar{width:5px;}
+::-webkit-scrollbar-track{background:var(--stone);}
+::-webkit-scrollbar-thumb{background:var(--gold-dark);border-radius:3px;}
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <div class="greek-ornament">⁂ · · · ⁂</div>
+  <h1>ANTIGONE</h1>
+  <p class="hero-subtitle">Une tragédie de la loi divine contre la loi des hommes</p>
+  <p class="hero-author">SOPHOCLE · 441 AV. J.-C.</p>
+  <div class="divider"><span class="divider-symbol">✦</span></div>
+</div>
+
+<div class="synopsis-section">
+  <div class="container">
+    <p class="synopsis-text">Après la guerre des sept chefs contre Thèbes, Créon, nouveau roi, interdit d'enterrer Polynice, traître à la cité. Antigone, sa sœur, brave cet édit au nom des lois divines. Un destin inexorable s'enclenche — mêlant amour filial, tyrannie et la colère des dieux.</p>
+  </div>
+</div>
+
+<div class="chapters-section">
+  <div class="container">
+    <p class="section-title">— LES 21 CHAPITRES · VIDÉOS AI —</p>
+    <div class="chapters-grid" id="chaptersGrid"></div>
+  </div>
+</div>
+
+<!-- MODAL -->
+<div class="modal-overlay" id="modalOverlay">
+  <div class="modal" id="modal">
+    <button class="modal-close" onclick="closeModal()">✕</button>
+
+    <div class="player-wrap" id="playerWrap">
+      <canvas id="playerCanvas"></canvas>
+
+      <!-- generating overlay -->
+      <div class="gen-overlay" id="genOverlay">
+        <div class="fire">🔥</div>
+        <div class="gen-msg" id="genMsg">Génération AI en cours...</div>
+        <div class="gen-bar"><div class="gen-bar-fill"></div></div>
+      </div>
+
+      <div class="ai-badge hidden" id="aiBadge">✦ VIDÉO AI GÉNÉRÉE</div>
+
+      <!-- narration text overlay -->
+      <div class="narration-wrap">
+        <div class="narration-box" id="narrationBox"></div>
+      </div>
+
+      <!-- Player UI -->
+      <div class="player-ui" id="playerUI" style="display:none">
+        <div class="player-top"></div>
+        <div class="player-center">
+          <button class="big-play hidden" id="bigPlay" onclick="togglePlay()">
+            <svg viewBox="0 0 24 24"><polygon points="5,3 19,12 5,21"/></svg>
+          </button>
+        </div>
+        <div class="player-bottom">
+          <div class="narration-wrap" style="position:static;padding:0;margin-bottom:6px;"></div>
+          <div class="progress-wrap" id="progressWrap">
+            <div class="progress-fill" id="progressFill"></div>
+          </div>
+          <div class="controls-row">
+            <button class="ctrl-btn" onclick="togglePlay()" id="playPauseBtn" title="Play/Pause">
+              <svg id="playIcon" viewBox="0 0 24 24"><polygon points="5,3 19,12 5,21"/></svg>
+            </button>
+            <button class="ctrl-btn" onclick="restartVideo()" title="Recommencer">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 1 0 .49-3.5"/></svg>
+            </button>
+            <span class="time-display" id="timeDisplay">0:00 / 0:00</span>
+            <div class="ctrl-spacer"></div>
+            <button class="ctrl-btn" onclick="toggleMute()" id="muteBtn" title="Muet">
+              <svg viewBox="0 0 24 24"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><line x1="23" y1="9" x2="17" y2="15" stroke="currentColor" stroke-width="2"/><line x1="17" y1="9" x2="23" y2="15" stroke="currentColor" stroke-width="2"/></svg>
+            </button>
+            <input type="range" class="vol-slider" id="volSlider" min="0" max="1" step="0.05" value="1" oninput="setVolume(this.value)">
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="modal-content">
+      <div class="modal-chapter-num" id="modalNum"></div>
+      <div class="modal-title" id="modalTitle"></div>
+
+      <button class="voice-btn" id="voiceBtn" onclick="readAloud()" style="display:none">
+        <svg viewBox="0 0 24 24"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/></svg>
+        Écouter la narration
+      </button>
+
+      <div class="modal-summary-text" id="modalSummaryText"></div>
+      <div class="modal-themes" id="modalThemes"></div>
+      <div class="modal-nav">
+        <button class="nav-btn" id="prevBtn" onclick="navigateChapter(-1)">← Précédent</button>
+        <button class="nav-btn" id="nextBtn" onclick="navigateChapter(1)">Suivant →</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+// ============================================================
+// CONFIG — Remplace YOUR_API_KEY par ta clé Anthropic
+// https://console.anthropic.com
+// ============================================================
+const API_KEY = "YOUR_API_KEY";
+// ============================================================
+
+const CHAPTERS = [
+  {title:"Le Prologue — Les deux sœurs",themes:["Loyauté","Devoir familial"],summary:"Antigone révèle à sa sœur Ismène l'édit de Créon : Polynice restera sans sépulture. Elle annonce son intention de défier l'ordre royal, invoquant les lois divines et l'amour de ses frères. Ismène, terrifiée, refuse de l'aider. Les deux sœurs se séparent sur leurs convictions opposées, semant les graines d'une tragédie inévitable.",palette:["#2a0a0a","#8B1A1A","#C9A84C"],icon:"🏛",chars:["ANTIGONE","ISMÈNE"]},
+  {title:"Le Chœur — Ode à la victoire",themes:["Gloire","Destin"],summary:"Le chœur des anciens célèbre la victoire de Thèbes sur les armées argiennes. Dans un hymne solennel, il évoque la puissance des dieux, la fierté de la cité sauvée, et appelle à honorer Dionysos, dieu protecteur de Thèbes. La cité exulte, ignorant le drame qui se prépare.",palette:["#0a1a2a","#1A5C8B","#C9A84C"],icon:"⚔",chars:["LE CHŒUR"]},
+  {title:"Créon — Le décret royal",themes:["Pouvoir","Loi"],summary:"Créon, nouveau roi de Thèbes, prononce son premier décret : Étéocle sera enterré avec honneur, mais Polynice, traître, restera exposé aux corbeaux. Quiconque osera l'ensevelir sera condamné à mort. Créon affirme l'autorité absolue de l'État contre toute désobéissance, posant la pierre angulaire du conflit.",palette:["#1a1a0a","#5C5C1A","#C9A84C"],icon:"👑",chars:["CRÉON","LE CHŒUR"]},
+  {title:"Le Garde — La nouvelle troublante",themes:["Peur","Trahison"],summary:"Un garde tremblant annonce à Créon que quelqu'un a recouvert le corps de Polynice de poussière rituelle durant la nuit. Créon entre dans une rage terrible, soupçonnant un complot intérieur. Il ordonne de retrouver le coupable sous peine de mort. La tension monte dans le palais.",palette:["#0a1a0a","#1A5C2A","#C9A84C"],icon:"🛡",chars:["LE GARDE","CRÉON"]},
+  {title:"Le Chœur — Ode à l'homme",themes:["Humanité","Orgueil"],summary:"Dans l'un des passages les plus célèbres de la tragédie grecque, le chœur chante la grandeur et les limites de l'être humain. L'homme maîtrise la mer, la terre, les animaux — mais ne peut vaincre la mort. Sa sophistication peut mener au meilleur comme au pire, selon qu'il respecte ou non les lois divines.",palette:["#1a0a1a","#5C1A5C","#C9A84C"],icon:"🌊",chars:["LE CHŒUR"]},
+  {title:"L'Arrestation — Antigone prise en flagrant",themes:["Courage","Sacrifice"],summary:"Les gardes tendent un piège. Au retour d'une tempête de sable, ils voient Antigone accomplir le rite funèbre. Ils la capturent immédiatement. Antigone ne nie rien : elle revendique son acte devant les dieux, quelles qu'en soient les conséquences. Son courage face à la mort stupéfie les gardes.",palette:["#2a0a0a","#8B1A1A","#C9A84C"],icon:"⛓",chars:["ANTIGONE","LES GARDES"]},
+  {title:"Créon & Antigone — Le grand affrontement",themes:["Conviction","Tyrannie"],summary:"Face à Créon, Antigone défend ses actes avec une conviction absolue. Elle oppose les lois éternelles des dieux aux décrets éphémères des hommes. Créon, humilié publiquement, se durcit. L'échange devient un choc philosophique fondateur entre l'autorité de l'État et les droits imprescriptibles de la conscience.",palette:["#2a0a0a","#8B3A1A","#C9A84C"],icon:"🔥",chars:["CRÉON","ANTIGONE"]},
+  {title:"Ismène — La solidarité tardive",themes:["Repentir","Famille"],summary:"Ismène, voyant sa sœur condamnée, veut partager son sort. Antigone refuse avec colère : Ismène a choisi la vie et la lâcheté ; elle n'a pas le droit de mourir à ses côtés maintenant. Créon condamne Antigone seule. La scène éclaire la solitude absolue de la héroïne dans son sacrifice.",palette:["#0a1a1a","#1A5C5C","#C9A84C"],icon:"👭",chars:["ISMÈNE","ANTIGONE","CRÉON"]},
+  {title:"Hémon — La révolte du fils",themes:["Amour","Révolte"],summary:"Hémon, fils de Créon et fiancé d'Antigone, intercède pour sa bien-aimée. Il commence prudemment, mais rapporte le sentiment populaire qui pleure Antigone. Créon, outragé, refuse tout compromis. Hémon part en menaçant que cette mort ne se passera pas sans conséquences pour leur famille.",palette:["#1a0a2a","#3A1A8B","#C9A84C"],icon:"❤",chars:["HÉMON","CRÉON"]},
+  {title:"Le Chœur — Hymne à l'Amour",themes:["Éros","Fatalité"],summary:"Le chœur chante la puissance dévastatrice d'Éros, capable de retourner l'âme des justes et de provoquer la discorde entre père et fils. L'amour est présenté comme une force aussi divine qu'incontrôlable, à l'œuvre dans le conflit entre Hémon et Créon. Un destin inexorable se referme.",palette:["#2a0a1a","#8B1A5C","#C9A84C"],icon:"🌹",chars:["LE CHŒUR"]},
+  {title:"Antigone — Le chemin vers la mort",themes:["Mort","Dignité"],summary:"Antigone est conduite vers son tombeau vivant. Elle chante un thrène pour elle-même, pleurant de ne jamais connaître le mariage ni les enfants. Elle invoque Niobé. Le chœur, mi-compatissant mi-accusateur, lui rappelle qu'elle a choisi son destin. Une procession funèbre d'une beauté déchirante.",palette:["#1a1a2a","#3A3A8B","#C9A84C"],icon:"🕯",chars:["ANTIGONE","LE CHŒUR"]},
+  {title:"Antigone — Dernier discours",themes:["Justice divine","Solitude"],summary:"Dans son dernier monologue, Antigone explique pourquoi elle a risqué sa vie. Elle n'aurait pas fait de même pour un mari ou un enfant, mais Polynice est son frère irremplaçable. Ce raisonnement troublant révèle la complexité de sa motivation au-delà du simple courage. Elle disparaît seule vers la mort.",palette:["#2a1a0a","#8B5C1A","#C9A84C"],icon:"💔",chars:["ANTIGONE"]},
+  {title:"Tirésias — La prophétie du devin aveugle",themes:["Prophétie","Hubris"],summary:"Tirésias, le devin aveugle, avertit Créon : les dieux sont en colère, les autels souillés par les charognes de Polynice. Créon l'accuse de corruption. Tirésias, furieux, prophétise que Créon perdra un être cher pour sa faute. Il part, laissant le roi pour la première fois ébranlé dans ses certitudes.",palette:["#0a0a1a","#1A1A8B","#C9A84C"],icon:"🦅",chars:["TIRÉSIAS","CRÉON"]},
+  {title:"Créon — Le revirement trop tardif",themes:["Hubris","Remords"],summary:"Les paroles de Tirésias ont ébranlé Créon. Le chœur l'exhorte à céder : aucune certitude humaine ne vaut face aux dieux. Créon doute enfin. Il ordonne de libérer Antigone et d'enterrer Polynice lui-même. Il part en hâte, conscient du danger — mais peut-être trop tard pour éviter le châtiment divin.",palette:["#1a1a0a","#5C5C1A","#C9A84C"],icon:"⏳",chars:["CRÉON","LE CHŒUR"]},
+  {title:"Le Messager — La catastrophe annoncée",themes:["Mort","Fatalité"],summary:"Un messager arrive pour annoncer le désastre. Polynice a été enterré selon les rites. Mais Antigone a été trouvée morte dans son tombeau — pendue avec son voile. Créon, arrivé trop tard, a trouvé Hémon prostré sur le corps de sa fiancée dans un état de désespoir total. La catastrophe se confirme.",palette:["#2a0a0a","#8B1A1A","#C9A84C"],icon:"📯",chars:["LE MESSAGER","EURYDICE"]},
+  {title:"Hémon — La mort du fils",themes:["Désespoir","Vengeance"],summary:"Dans le tombeau, Créon supplie Hémon de revenir à la raison. Hémon, fou de douleur devant le corps d'Antigone, tente d'attaquer son père de son épée. Créon recule. Hémon alors se transperce lui-même et meurt dans les bras de sa bien-aimée. Le père assiste, impuissant, à la mort de son fils.",palette:["#2a0a0a","#8B1A1A","#C9A84C"],icon:"🗡",chars:["HÉMON","CRÉON"]},
+  {title:"Le Chœur — Retour au palais",themes:["Deuil","Destin"],summary:"Le chœur observe Créon qui revient portant le corps de son fils Hémon. La reine Eurydice, mère d'Hémon, a entendu la terrible nouvelle depuis le palais. Le chœur craint sa réaction. Après Antigone, après Hémon, l'horreur continue de se déployer inexorablement dans la cité de Thèbes.",palette:["#0a1a1a","#1A5C5C","#C9A84C"],icon:"🏺",chars:["LE CHŒUR","CRÉON"]},
+  {title:"Eurydice — La mort de la reine",themes:["Deuil maternel","Malédiction"],summary:"Un second messager rapporte qu'Eurydice, après avoir appris la mort d'Hémon, s'est retirée dans le palais et s'est suicidée devant l'autel. Dans ses derniers mots, elle a maudit Créon, responsable de la mort de ses enfants. Le roi perd ainsi sa femme après son fils. Il reste seul.",palette:["#1a0a1a","#5C1A5C","#C9A84C"],icon:"🪦",chars:["LE MESSAGER","CRÉON"]},
+  {title:"Créon — La chute du tyran",themes:["Châtiment","Hubris"],summary:"Créon est désormais seul, entouré de cadavres de ses proches. Il reconnaît sa faute, son hubris. Il n'accuse pas les dieux mais lui-même. Il supplie d'être emmené, d'être tué lui aussi. Le roi tout-puissant est devenu un homme brisé. La justice divine s'est accomplie dans toute sa rigueur.",palette:["#2a0a0a","#8B1A1A","#C9A84C"],icon:"💀",chars:["CRÉON","LE CHŒUR"]},
+  {title:"Le Chœur — Morale de la tragédie",themes:["Sagesse","Justice divine"],summary:"Dans leur exodos final, les anciens tirent la leçon de cette catastrophe : la sagesse est la première des vertus, l'orgueil des impies attire les grands châtiments divins. Les grands mots des hommes superbes ne méritent que de grands coups. La sagesse vient avec l'âge — souvent trop tard.",palette:["#0a1a0a","#1A5C2A","#C9A84C"],icon:"🌿",chars:["LE CHŒUR"]},
+  {title:"Épilogue — La cité en deuil",themes:["Réconciliation","Mémoire"],summary:"La pièce se clôt sur une Thèbes dévastée. Créon, fantôme de lui-même, doit encore gouverner une cité marquée par le sang. Antigone, Hémon, Eurydice, Polynice — tous honorés enfin par la mort. La cité doit reconstruire, portant le deuil de ceux que la loi et l'orgueil humain ont détruits.",palette:["#1a1a1a","#5C5C5C","#C9A84C"],icon:"🌅",chars:["LE CHŒUR","CRÉON"]},
+];
+
+// ============================
+// STATE
+// ============================
+let currentChapter = 0;
+let generatedTexts = {};
+let videoState = {
+  playing: false, progress: 0, duration: 120,
+  elapsed: 0, raf: null, muted: false, volume: 1
+};
+let speechSynth = window.speechSynthesis;
+let currentUtterance = null;
+
+// ============================
+// THUMBNAIL CANVAS
+// ============================
+function drawThumb(canvas, ch, idx) {
+  const ctx = canvas.getContext('2d');
+  const w = canvas.width, h = canvas.height;
+  const p = ch.palette;
+
+  ctx.clearRect(0, 0, w, h);
+
+  // BG gradient
+  const bg = ctx.createRadialGradient(w/2, h*0.3, 0, w/2, h/2, h);
+  bg.addColorStop(0, p[1]);
+  bg.addColorStop(1, p[0]);
+  ctx.fillStyle = bg;
+  ctx.fillRect(0, 0, w, h);
+
+  // glow
+  const glow = ctx.createRadialGradient(w/2, h*0.4, 0, w/2, h*0.4, h*0.35);
+  glow.addColorStop(0, p[2] + '55');
+  glow.addColorStop(1, 'transparent');
+  ctx.fillStyle = glow;
+  ctx.fillRect(0, 0, w, h);
+
+  // columns
+  [0.18, 0.33, 0.67, 0.82].forEach(x => {
+    ctx.fillStyle = p[2] + '18';
+    ctx.beginPath();
+    ctx.roundRect(w*x-3, h*0.12, 6, h*0.76, 3);
+    ctx.fill();
+  });
+
+  // floor
+  ctx.strokeStyle = p[2] + '30';
+  ctx.lineWidth = 1;
+  ctx.beginPath(); ctx.moveTo(w*0.08, h*0.86); ctx.lineTo(w*0.92, h*0.86); ctx.stroke();
+
+  // icon
+  ctx.font = `${Math.min(w,h)*0.24}px serif`;
+  ctx.textAlign = 'center';
+  ctx.globalAlpha = 0.75;
+  ctx.fillText(ch.icon, w/2, h*0.52);
+  ctx.globalAlpha = 1;
+
+  // chapter label
+  ctx.fillStyle = p[2];
+  ctx.globalAlpha = 0.5;
+  ctx.font = `${Math.min(w,h)*0.07}px 'Cinzel', serif`;
+  ctx.letterSpacing = '3px';
+  ctx.fillText(`CHAP. ${idx+1}`, w/2, h*0.78);
+  ctx.globalAlpha = 1;
+}
+
+// ============================
+// VIDEO CANVAS ANIMATION
+// ============================
+let videoCanvas, videoCtx, videoAnim;
+let particles = [];
+let textLines = [];
+let textIdx = 0;
+let textTimer = 0;
+const TEXT_INTERVAL = 4000; // ms per line
+
+function initVideoCanvas(ch, idx, summaryText) {
+  videoCanvas = document.getElementById('playerCanvas');
+  videoCtx = videoCanvas.getContext('2d');
+  videoCanvas.width = 800;
+  videoCanvas.height = 450;
+
+  particles = [];
+  for (let i = 0; i < 38; i++) {
+    particles.push({
+      x: Math.random() * 800,
+      y: Math.random() * 450,
+      r: Math.random() * 1.5 + 0.3,
+      speed: Math.random() * 0.3 + 0.05,
+      opacity: Math.random() * 0.6 + 0.1,
+      color: ch.palette[2]
+    });
+  }
+
+  // split summary into lines for display
+  const words = summaryText.split(' ');
+  textLines = [];
+  let line = '';
+  words.forEach(w => {
+    if ((line + w).length > 55) { textLines.push(line.trim()); line = w + ' '; }
+    else line += w + ' ';
+  });
+  if (line.trim()) textLines.push(line.trim());
+
+  textIdx = 0;
+  textTimer = 0;
+  videoState.elapsed = 0;
+  videoState.duration = Math.max(textLines.length * 4, 30);
+  videoState.playing = false;
+  videoState.progress = 0;
+
+  drawVideoFrame(ch, idx, 0);
+}
+
+function drawVideoFrame(ch, idx, elapsed) {
+  if (!videoCtx) return;
+  const w = 800, h = 450;
+  const p = ch.palette;
+  const ctx = videoCtx;
+
+  // BG
+  const bg = ctx.createRadialGradient(w/2, h*0.3, 0, w/2, h/2, h);
+  bg.addColorStop(0, p[1] + 'cc');
+  bg.addColorStop(1, p[0]);
+  ctx.fillStyle = bg;
+  ctx.fillRect(0, 0, w, h);
+
+  // animated glow
+  const pulse = Math.sin(elapsed * 0.8) * 0.15 + 0.85;
+  const glow = ctx.createRadialGradient(w/2, h*0.38, 0, w/2, h*0.38, h*0.38*pulse);
+  glow.addColorStop(0, p[2] + '44');
+  glow.addColorStop(1, 'transparent');
+  ctx.fillStyle = glow;
+  ctx.fillRect(0, 0, w, h);
+
+  // columns with flicker
+  [0.12, 0.28, 0.72, 0.88].forEach((x, ci) => {
+    const flick = Math.sin(elapsed * 1.2 + ci) * 0.05 + 0.12;
+    ctx.fillStyle = p[2] + Math.floor(flick * 255).toString(16).padStart(2,'0');
+    ctx.beginPath();
+    ctx.roundRect(w*x-5, h*0.08, 10, h*0.82, 4);
+    ctx.fill();
+  });
+
+  // floor line
+  ctx.strokeStyle = p[2] + '40';
+  ctx.lineWidth = 1.5;
+  ctx.beginPath(); ctx.moveTo(w*0.05, h*0.9); ctx.lineTo(w*0.95, h*0.9); ctx.stroke();
+
+  // particles
+  particles.forEach(pt => {
+    pt.y -= pt.speed;
+    if (pt.y < -5) { pt.y = h + 5; pt.x = Math.random() * w; }
+    ctx.beginPath();
+    ctx.arc(pt.x, pt.y, pt.r, 0, Math.PI*2);
+    ctx.fillStyle = pt.color + Math.floor(pt.opacity * 255).toString(16).padStart(2,'0');
+    ctx.fill();
+  });
+
+  // big icon
+  ctx.font = `${h*0.22}px serif`;
+  ctx.textAlign = 'center';
+  const bounce = Math.sin(elapsed * 1.5) * 4;
+  ctx.globalAlpha = 0.8;
+  ctx.fillText(ch.icon, w/2, h*0.48 + bounce);
+  ctx.globalAlpha = 1;
+
+  // chapter title
+  ctx.fillStyle = p[2];
+  ctx.globalAlpha = 0.9;
+  ctx.font = `700 ${h*0.045}px 'Cinzel', serif`;
+  ctx.textAlign = 'center';
+  ctx.fillText(`CHAPITRE ${idx+1} — ${ch.title.toUpperCase()}`, w/2, h*0.13);
+  ctx.globalAlpha = 1;
+
+  // scrolling text line
+  const curLine = textLines[textIdx] || '';
+  if (curLine) {
+    const boxW = w * 0.8, boxH = 52, boxX = w*0.1, boxY = h*0.75;
+    // bg box
+    ctx.fillStyle = 'rgba(10,8,4,0.72)';
+    ctx.beginPath();
+    ctx.roundRect(boxX, boxY, boxW, boxH, 6);
+    ctx.fill();
+    ctx.strokeStyle = p[2] + '60';
+    ctx.lineWidth = 1;
+    ctx.beginPath();
+    ctx.roundRect(boxX, boxY, boxW, boxH, 6);
+    ctx.stroke();
+    // border left accent
+    ctx.fillStyle = p[2];
+    ctx.fillRect(boxX, boxY, 3, boxH);
+
+    ctx.fillStyle = '#e8d5b0';
+    ctx.font = `italic ${h*0.034}px 'Crimson Pro', serif`;
+    ctx.textAlign = 'left';
+    // word wrap inside box
+    const progress = Math.min(textTimer / TEXT_INTERVAL, 1);
+    const visChars = Math.floor(curLine.length * progress);
+    ctx.fillText(curLine.substring(0, visChars), boxX + 16, boxY + boxH/2 + 6);
+  }
+
+  // progress line at bottom
+  ctx.fillStyle = 'rgba(255,255,255,0.1)';
+  ctx.fillRect(0, h-3, w, 3);
+  ctx.fillStyle = p[2];
+  const prog = videoState.duration > 0 ? (elapsed / videoState.duration) : 0;
+  ctx.fillRect(0, h-3, w * Math.min(prog, 1), 3);
+}
+
+// ============================
+// VIDEO PLAYBACK LOOP
+// ============================
+let lastTime = null;
+
+function videoLoop(ts) {
+  if (!videoState.playing) return;
+  if (lastTime === null) lastTime = ts;
+  const dt = (ts - lastTime) / 1000;
+  lastTime = ts;
+
+  videoState.elapsed += dt;
+  textTimer += dt * 1000;
+
+  if (textTimer >= TEXT_INTERVAL) {
+    textTimer = 0;
+    textIdx = (textIdx + 1) % textLines.length;
+  }
+
+  const prog = Math.min(videoState.elapsed / videoState.duration, 1);
+  videoState.progress = prog;
+  document.getElementById('progressFill').style.width = (prog * 100) + '%';
+
+  const m = Math.floor(videoState.elapsed / 60);
+  const s = Math.floor(videoState.elapsed % 60).toString().padStart(2,'0');
+  const dm = Math.floor(videoState.duration / 60);
+  const ds = Math.floor(videoState.duration % 60).toString().padStart(2,'0');
+  document.getElementById('timeDisplay').textContent = `${m}:${s} / ${dm}:${ds}`;
+
+  drawVideoFrame(CHAPTERS[currentChapter], currentChapter, videoState.elapsed);
+
+  if (prog >= 1) {
+    videoState.playing = false;
+    updatePlayIcons(false);
+    return;
+  }
+
+  videoState.raf = requestAnimationFrame(videoLoop);
+}
+
+function togglePlay() {
+  if (videoState.playing) {
+    videoState.playing = false;
+    lastTime = null;
+    cancelAnimationFrame(videoState.raf);
+    updatePlayIcons(false);
+    if (currentUtterance) speechSynth.pause();
+  } else {
+    videoState.playing = true;
+    lastTime = null;
+    updatePlayIcons(true);
+    videoState.raf = requestAnimationFrame(videoLoop);
+    if (currentUtterance && speechSynth.paused) speechSynth.resume();
+  }
+}
+
+function restartVideo() {
+  cancelAnimationFrame(videoState.raf);
+  if (currentUtterance) { speechSynth.cancel(); currentUtterance = null; }
+  videoState.elapsed = 0; videoState.progress = 0;
+  textIdx = 0; textTimer = 0; lastTime = null;
+  videoState.playing = true;
+  updatePlayIcons(true);
+  videoState.raf = requestAnimationFrame(videoLoop);
+  startNarration(generatedTexts[currentChapter] || CHAPTERS[currentChapter].summary);
+}
+
+function updatePlayIcons(playing) {
+  const playIcon = document.getElementById('playIcon');
+  if (playing) {
+    playIcon.innerHTML = '<rect x="6" y="4" width="4" height="16"/><rect x="14" y="4" width="4" height="16"/>';
+  } else {
+    playIcon.innerHTML = '<polygon points="5,3 19,12 5,21"/>';
+  }
+}
+
+function toggleMute() {
+  videoState.muted = !videoState.muted;
+  const btn = document.getElementById('muteBtn');
+  if (videoState.muted) {
+    btn.innerHTML = `<svg viewBox="0 0 24 24"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/></svg>`;
+    if (currentUtterance) speechSynth.pause();
+  } else {
+    btn.innerHTML = `<svg viewBox="0 0 24 24"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/></svg>`;
+    if (currentUtterance && speechSynth.paused) speechSynth.resume();
+  }
+}
+
+function setVolume(v) { videoState.volume = parseFloat(v); }
+
+// ============================
+// TTS NARRATION
+// ============================
+function startNarration(text) {
+  if (!speechSynth || videoState.muted) return;
+  speechSynth.cancel();
+  const utt = new SpeechSynthesisUtterance(text);
+  utt.lang = 'fr-FR';
+  utt.rate = 0.88;
+  utt.pitch = 0.9;
+
+  // pick a french voice if available
+  const voices = speechSynth.getVoices();
+  const frVoice = voices.find(v => v.lang.startsWith('fr'));
+  if (frVoice) utt.voice = frVoice;
+
+  currentUtterance = utt;
+  speechSynth.speak(utt);
+}
+
+function readAloud() {
+  const text = generatedTexts[currentChapter] || CHAPTERS[currentChapter].summary;
+  speechSynth.cancel();
+  startNarration(text);
+}
+
+// ============================
+// AI SUMMARY GENERATION
+// ============================
+async function generateSummary(ch, idx) {
+  if (generatedTexts[idx]) return generatedTexts[idx];
+
+  if (API_KEY === "YOUR_API_KEY") {
+    generatedTexts[idx] = ch.summary;
+    return ch.summary;
+  }
+
+  try {
+    const resp = await fetch("https://api.anthropic.com/v1/messages", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        "x-api-key": API_KEY,
+        "anthropic-version": "2023-06-01",
+        "anthropic-dangerous-direct-browser-access": "true"
+      },
+      body: JSON.stringify({
+        model: "claude-sonnet-4-20250514",
+        max_tokens: 800,
+        messages: [{
+          role: "user",
+          content: `Tu es un narrateur dramatique expert en tragédie grecque antique. 
+Écris une narration vidéo immersive et dramatique pour le chapitre ${idx+1} d'Antigone de Sophocle : "${ch.title}".
+
+Résumé de base : ${ch.summary}
+
+Écris 4-5 phrases courtes et percutantes, en français élégant, style documentaire dramatique — comme une voix off de film. 
+Commence directement par l'action. Pas de titre. Phrases courtes (max 15 mots chacune).`
+        }]
+      })
+    });
+    const data = await resp.json();
+    if (data.error) { generatedTexts[idx] = ch.summary; return ch.summary; }
+    const text = data.content.map(b => b.type === 'text' ? b.text : '').join('').trim();
+    generatedTexts[idx] = text;
+    return text;
+  } catch(e) {
+    generatedTexts[idx] = ch.summary;
+    return ch.summary;
+  }
+}
+
+// ============================
+// MODAL
+// ============================
+const GEN_MSGS = [
+  "Consultation des parques...", "Invocation des Muses...",
+  "Tissage du destin...", "Évocation des ombres...",
+  "Lecture des présages...", "Déchiffrement des oracles..."
+];
+let genMsgInterval;
+
+async function openModal(idx) {
+  currentChapter = idx;
+  const ch = CHAPTERS[idx];
+
+  // stop previous video
+  cancelAnimationFrame(videoState.raf);
+  videoState.playing = false;
+  if (currentUtterance) { speechSynth.cancel(); currentUtterance = null; }
+
+  // reset UI
+  document.getElementById('genOverlay').classList.remove('hidden');
+  document.getElementById('playerUI').style.display = 'none';
+  document.getElementById('aiBadge').classList.add('hidden');
+  document.getElementById('modalSummaryText').textContent = '';
+  document.getElementById('modalThemes').innerHTML = '';
+  document.getElementById('voiceBtn').style.display = 'none';
+  document.getElementById('modalNum').textContent = `CHAPITRE ${idx+1} / 21`;
+  document.getElementById('modalTitle').textContent = ch.title;
+  document.getElementById('prevBtn').disabled = idx === 0;
+  document.getElementById('nextBtn').disabled = idx === CHAPTERS.length - 1;
+  document.getElementById('progressFill').style.width = '0%';
+  document.getElementById('timeDisplay').textContent = '0:00 / 0:00';
+  updatePlayIcons(false);
+
+  document.getElementById('modalOverlay').classList.add('open');
+
+  // animate gen messages
+  let mi = 0;
+  document.getElementById('genMsg').textContent = GEN_MSGS[0];
+  genMsgInterval = setInterval(() => {
+    document.getElementById('genMsg').textContent = GEN_MSGS[mi++ % GEN_MSGS.length];
+  }, 900);
+
+  // generate AI summary
+  const text = await generateSummary(ch, idx);
+  clearInterval(genMsgInterval);
+
+  // setup modal content
+  document.getElementById('modalSummaryText').textContent = text;
+  document.getElementById('modalThemes').innerHTML = ch.themes.map(t => `<span class="theme-tag">${t}</span>`).join('');
+  document.getElementById('voiceBtn').style.display = 'flex';
+  document.getElementById('aiBadge').classList.remove('hidden');
+
+  // init video canvas
+  initVideoCanvas(ch, idx, text);
+
+  // hide gen overlay, show player
+  document.getElementById('genOverlay').classList.add('hidden');
+  document.getElementById('playerUI').style.display = 'flex';
+
+  // auto play
+  videoState.playing = true;
+  updatePlayIcons(true);
+  lastTime = null;
+  videoState.raf = requestAnimationFrame(videoLoop);
+
+  // start narration after short delay
+  setTimeout(() => startNarration(text), 600);
+}
+
+function closeModal() {
+  document.getElementById('modalOverlay').classList.remove('open');
+  cancelAnimationFrame(videoState.raf);
+  videoState.playing = false;
+  clearInterval(genMsgInterval);
+  if (currentUtterance) { speechSynth.cancel(); currentUtterance = null; }
+}
+
+function navigateChapter(dir) {
+  const next = currentChapter + dir;
+  if (next >= 0 && next < CHAPTERS.length) openModal(next);
+}
+
+// ============================
+// BUILD GRID
+// ============================
+function buildGrid() {
+  const grid = document.getElementById('chaptersGrid');
+  CHAPTERS.forEach((ch, i) => {
+    const card = document.createElement('div');
+    card.className = 'chapter-card';
+
+    const thumbId = `thumb${i}`;
+    card.innerHTML = `
+      <div class="thumb-wrap">
+        <canvas id="${thumbId}" width="320" height="180"></canvas>
+        <div class="thumb-overlay">
+          <button class="play-btn" onclick="openModal(${i})">
+            <svg viewBox="0 0 24 24"><polygon points="5,3 19,12 5,21"/></svg>
+          </button>
+          <span class="thumb-label">VIDÉO AI · NARRATION</span>
+        </div>
+      </div>
+      <div class="card-body">
+        <div class="chapter-num">CHAPITRE ${i+1} / 21</div>
+        <div class="chapter-title">${ch.title}</div>
+        <div class="chapter-teaser">${ch.summary.substring(0,110)}...</div>
+        <div class="card-footer">
+          <span>🎭 ${ch.chars.join(' · ')}</span>
+          <button class="watch-btn" onclick="openModal(${i})">REGARDER ▶</button>
+        </div>
+      </div>
+    `;
+    grid.appendChild(card);
+
+    // draw thumbnail after DOM insert
+    requestAnimationFrame(() => {
+      const canvas = document.getElementById(thumbId);
+      if (canvas) drawThumb(canvas, ch, i);
+    });
+  });
+}
+
+// ============================
+// EVENTS
+// ============================
+document.getElementById('modalOverlay').addEventListener('click', e => {
+  if (e.target === document.getElementById('modalOverlay')) closeModal();
+});
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape') closeModal();
+  if (e.key === 'ArrowLeft' && document.getElementById('modalOverlay').classList.contains('open')) navigateChapter(-1);
+  if (e.key === 'ArrowRight' && document.getElementById('modalOverlay').classList.contains('open')) navigateChapter(1);
+  if (e.key === ' ' && document.getElementById('modalOverlay').classList.contains('open')) { e.preventDefault(); togglePlay(); }
+});
+
+// progress bar click
+document.getElementById('progressWrap').addEventListener('click', function(e) {
+  const rect = this.getBoundingClientRect();
+  const ratio = (e.clientX - rect.left) / rect.width;
+  videoState.elapsed = ratio * videoState.duration;
+  videoState.progress = ratio;
+  textIdx = Math.floor(ratio * textLines.length);
+  textTimer = 0;
+});
+
+// load voices async
+speechSynth.onvoiceschanged = () => speechSynth.getVoices();
+
+buildGrid();
+</script>
+</body>
+</html>
